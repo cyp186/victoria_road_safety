@@ -98,11 +98,9 @@ public class PageSupport implements Handler {
                         <h2>Help Center</h2>
                         <div class='support-faq'>
                             <p><strong>Q:</strong> How do I explore accident data by road conditions?<br>
-                            <strong>A:</strong> Go to Accident Conditions, choose filters for road surface, weather, and lighting, then click Search to view summaries and charts.</p>
+                            <strong>A:</strong> Use People &amp; Injuries and People Analysis to filter and review injury distributions, demographic breakdowns, and related statistics.</p>
                             <p><strong>Q:</strong> How can I analyse people and injury outcomes?<br>
                             <strong>A:</strong> Open People &amp; Injuries to filter by gender and age group, then review the distribution charts and detailed statistics table.</p>
-                            <p><strong>Q:</strong> What is Atmospheric Analysis used for?<br>
-                            <strong>A:</strong> It compares selected conditions against Victoria-wide averages to highlight elevated risk areas and road types.</p>
                             <p><strong>Q:</strong> Can I compare demographic groups in depth?<br>
                             <strong>A:</strong> Yes. Use People Analysis for multi-dimensional views combining age, gender, road user type, and vehicle type.</p>
                             <p><strong>Q:</strong> Where does the data come from?<br>

@@ -47,8 +47,6 @@ public class App {
         app.get(Page2B.URL, new Page2B());
 
         // Subtask A pages
-        app.get(Page2A.URL, new Page2A());
-        app.get(Page3A.URL, new Page3A());
         app.get(Page3B.URL, new Page3B());
 
         app.error(404, new PageNotFound());

@@ -100,30 +100,41 @@ public class PageUtils {
         if (sum <= 0) sum = 1;
 
         StringBuilder sb = new StringBuilder();
+        sb.append("<div class='landing-chart-card'>");
+        sb.append("<h3 class='landing-chart-title'>").append(title).append("</h3>");
         sb.append("<div class='crash-pie-item'>");
+        sb.append("<div class='pie-chart-wrap is-ready'>");
         sb.append("<div class='pie-chart-visual'>");
         sb.append("<svg class='pie-chart' viewBox='0 0 200 200' aria-label='")
           .append(title).append("'>");
 
         double cum = 0;
+        StringBuilder legend = new StringBuilder("<div class='pie-legend'>");
         for (int i = 0; i < pcts.length; i++) {
             double p = pcts[i] / sum;
-            if (p < 0.005) { cum += p; continue; }
             String color = PIE_COLORS[i % PIE_COLORS.length];
             String lbl   = (labels != null && i < labels.length && labels[i] != null) ? labels[i] : "";
             int pctInt   = (int) Math.round(p * 100);
-            String path  = donutPath(cum, cum + p, 100, 100, 88, 62);
-            sb.append("<g class='pie-segment chart-hoverable' data-label='")
-              .append(lbl).append("' data-val='").append(pctInt).append("'>")
-              .append("<path d='").append(path).append("' fill='").append(color).append("'/>")
-              .append("</g>");
+            if (p >= 0.005) {
+                String path = donutPath(cum, cum + p, 100, 100, 88, 62);
+                sb.append("<g class='pie-segment chart-hoverable' data-label='")
+                  .append(lbl).append("' data-val='").append(pctInt).append("%'>")
+                  .append("<path d='").append(path).append("' fill='").append(color).append("'/>")
+                  .append("</g>");
+            }
+            legend.append("<span class='chart-hoverable' data-label='")
+                  .append(lbl).append("' data-val='").append(pctInt).append("%'>")
+                  .append("<i style='background:").append(color).append("'></i>")
+                  .append("<span class='legend-label'>").append(lbl).append("</span>")
+                  .append("<span class='legend-count'>").append(pctInt).append("%</span>")
+                  .append("</span>");
             cum += p;
         }
 
         sb.append("</svg></div>");
-        sb.append("<div class='pie-legend'><span style='justify-content:center;font-size:0.8rem;color:var(--muted);font-weight:500;'>")
-          .append(title).append("</span></div>");
-        sb.append("</div>");
+        legend.append("</div>");
+        sb.append(legend);
+        sb.append("</div></div></div>");
         return sb.toString();
     }
 

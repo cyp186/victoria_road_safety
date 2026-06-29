@@ -532,8 +532,9 @@ main {
 .crash-pie-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: clamp(1.5rem, 3vw, 2.5rem);
-    padding: 0.5rem 0;
+    gap: 1.25rem;
+    padding: 0.25rem 0;
+    align-items: stretch;
 }
 
 .crash-pie-item {
@@ -2584,6 +2585,195 @@ body > .footer:not(.site-footer) {
     padding: clamp(2rem, 5vw, 4rem) clamp(1.25rem, 4vw, 2.5rem);
 }
 
+.landing-intro {
+    margin-bottom: 2rem;
+    max-width: 42rem;
+}
+
+.landing-heading {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin: 0.35rem 0 0.75rem;
+}
+
+.landing-lead {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.65;
+    margin: 0;
+}
+
+.landing-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+.landing-kpi-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem 2rem;
+    box-shadow: var(--shadow-card);
+    border-top: 4px solid var(--purple-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.landing-kpi-card--accent {
+    border-top-color: var(--purple);
+    background: linear-gradient(180deg, #faf9ff 0%, var(--white) 100%);
+}
+
+.landing-kpi-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.landing-kpi-value {
+    font-size: clamp(2.25rem, 5vw, 3.25rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    color: var(--purple-dark);
+}
+
+.landing-kpi-value.improved { color: var(--green); }
+.landing-kpi-value.worsened { color: var(--red); }
+
+.landing-kpi-caption {
+    margin: 0.35rem 0 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.landing-stats-card {
+    padding: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.landing-section-header {
+    margin-bottom: 1.75rem;
+}
+
+.landing-section-header--spaced {
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-light);
+}
+
+.landing-section-header h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--purple-dark);
+    margin: 0 0 0.35rem;
+}
+
+.landing-section-header p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.landing-chart-card {
+    background: var(--bg);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem 1.25rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+}
+
+.landing-chart-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--purple-dark);
+    text-align: center;
+    margin: 0 0 1rem;
+    line-height: 1.4;
+}
+
+.landing-chart-card .crash-pie-item {
+    width: 100%;
+}
+
+.landing-chart-card .pie-chart-wrap {
+    width: 100%;
+    align-items: center;
+}
+
+.landing-chart-card .pie-chart-visual {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto;
+}
+
+.landing-chart-card .pie-chart {
+    width: 150px;
+    height: 150px;
+}
+
+.landing-chart-card .pie-legend {
+    margin-top: 1rem;
+    max-width: none;
+    align-self: stretch;
+}
+
+.measures-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.measure-card {
+    background: var(--bg);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.measure-card:hover {
+    border-color: var(--purple-muted);
+    box-shadow: var(--shadow-sm);
+}
+
+.measure-num {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--purple);
+    background: rgba(88, 62, 195, 0.1);
+    padding: 0.25rem 0.55rem;
+    border-radius: var(--radius-pill);
+    margin-bottom: 0.75rem;
+}
+
+.measure-card h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text);
+    margin: 0 0 0.5rem;
+    line-height: 1.35;
+}
+
+.measure-card p {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.55;
+}
+
 .snapshot-card {
     background: var(--white);
     border: 1px solid var(--border);
@@ -2686,6 +2876,12 @@ body > .footer:not(.site-footer) {
 .vs-high { color: var(--red);   font-weight: 700; }
 .vs-mod  { color: #d97706;      font-weight: 700; }
 .vs-low  { color: var(--green); font-weight: 700; }
+
+@media (max-width: 900px) {
+    .landing-kpi-grid { grid-template-columns: 1fr; }
+    .measures-grid { grid-template-columns: 1fr; }
+    .crash-pie-grid { grid-template-columns: 1fr; }
+}
 
 @media (max-width: 600px) {
     .snapshot-card { grid-template-columns: 1fr; }

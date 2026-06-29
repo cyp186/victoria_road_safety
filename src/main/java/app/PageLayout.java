@@ -45,18 +45,13 @@ public class PageLayout {
                 + "<li><a href='/mission'"
                 + navActive("mission", activePage)
                 + ">Mission</a></li>"
-                + """
-                            <li><a href='/conditions'>Accident Conditions</a></li>
-                            <li><a href='/people'"""
+                + "<li><a href='/people'"
                 + navActive("people", activePage)
                 + ">People &amp; Injuries</a></li>"
-                + """
-                            <li><a href='/atmospheric'>Atmospheric Analysis</a></li>
-                            <li><a href='/peopleanalysis'"""
+                + "<li><a href='/peopleanalysis'"
                 + navActive("peopleanalysis", activePage)
                 + ">People Analysis</a></li>"
-                + """
-                            <li><a href='/support'"""
+                + "<li><a href='/support'"
                 + navActive("support", activePage)
                 + ">Support</a></li>"
                 + """
@@ -82,9 +77,7 @@ public class PageLayout {
                         <h4>HOME</h4>
                         <ul>
                             <li><a href='/'>Home</a></li>
-                            <li><a href='/conditions'>Accident Conditions</a></li>
                             <li><a href='/people'>People &amp; Injuries</a></li>
-                            <li><a href='/atmospheric'>Atmospheric Analysis</a></li>
                             <li><a href='/peopleanalysis'>People Analysis</a></li>
                         </ul>
                     </div>

@@ -68,6 +68,11 @@ public class PageIndex implements Handler {
         double rateChange = accidents2023 > 0
             ? (accidents2024 - accidents2023) * 100.0 / accidents2023 : -5.8;
 
+        boolean rateImproved = rateChange <= 0;
+        String rateArrow = rateImproved ? "&#8595;" : "&#8593;";
+        String rateClass = rateImproved ? "improved" : "worsened";
+        String rateDisplay = rateArrow + " " + String.format("%.1f%%", Math.abs(rateChange));
+
         // ---- Pie chart data ----
         double totalSex   = male + female;
         double[] sexPcts  = {male / totalSex, female / totalSex};
@@ -101,36 +106,63 @@ public class PageIndex implements Handler {
         // Landing content wrapper
         html += "<div class='landing-content'>";
 
+        html += """
+            <div class='landing-intro'>
+              <p class='section-label'>Victoria at a Glance</p>
+              <h2 class='landing-heading'>Road safety snapshot</h2>
+              <p class='landing-lead'>Key indicators drawn from recorded incidents across Victoria,
+              highlighting recent trends in accident frequency and crash demographics.</p>
+            </div>
+            """;
+
         // Snapshot stats
-        html += "<div class='snapshot-card'>";
-        html += "<div class='snapshot-stat'>";
-        html += "<div class='ss-label'>Accident rate in Victoria<br>2024–2025</div>";
-        html += "<div class='ss-value negative'>" + String.format("%.1f", rateChange) + "</div>";
+        html += "<div class='landing-kpi-grid'>";
+        html += "<div class='landing-kpi-card'>";
+        html += "<span class='landing-kpi-eyebrow'>Year-on-year change</span>";
+        html += "<div class='landing-kpi-value " + rateClass + "'>" + rateDisplay + "</div>";
+        html += "<p class='landing-kpi-caption'>Accident rate in Victoria, 2024&ndash;2025</p>";
         html += "</div>";
-        html += "<div class='snapshot-divider'></div>";
-        html += "<div class='snapshot-stat'>";
-        html += "<div class='ss-label'>Number of Accidents in Victoria</div>";
-        html += "<div class='ss-value'>" + PageUtils.fmt(accidents2024) + "</div>";
+        html += "<div class='landing-kpi-card landing-kpi-card--accent'>";
+        html += "<span class='landing-kpi-eyebrow'>Total recorded</span>";
+        html += "<div class='landing-kpi-value'>" + PageUtils.fmt(accidents2024) + "</div>";
+        html += "<p class='landing-kpi-caption'>Accidents in Victoria</p>";
         html += "</div>";
-        html += "</div>"; // snapshot-card
+        html += "</div>";
 
         // Crash statistics card
-        html += "<div class='card'>";
-        html += "<div class='section-heading-rule'><hr class='section-rule'><h2>Crash Statistics</h2></div>";
+        html += "<div class='card landing-stats-card'>";
+        html += "<div class='landing-section-header'>";
+        html += "<h2>Crash Statistics</h2>";
+        html += "<p>Distribution of incidents by gender, age group, and speed zone.</p>";
+        html += "</div>";
         html += "<div class='crash-pie-grid'>";
-        html += PageUtils.pieChart(sexPcts,   sexLbls,    "Male to Female Crash ratios");
+        html += PageUtils.pieChart(sexPcts,   sexLbls,    "Male to Female Crash Ratios");
         html += PageUtils.pieChart(agePcts,   ageLabels,  "Age Group");
         html += PageUtils.pieChart(speedPcts, speedLabels,"Speed Zone");
         html += "</div>";
 
-        html += "<div class='section-heading-rule' style='margin-top:2.5rem'>";
-        html += "<hr class='section-rule'><h2>The Measures</h2></div>";
+        html += "<div class='landing-section-header landing-section-header--spaced'>";
+        html += "<h2>The Measures</h2>";
+        html += "<p>Recommended interventions to improve road safety outcomes.</p>";
+        html += "</div>";
         html += """
-            <ul class="measures-list">
-              <li>Improved Lights Outside the city</li>
-              <li>More difficult driving exams</li>
-              <li>Cohesive Turn signals</li>
-            </ul>
+            <div class="measures-grid">
+              <article class="measure-card">
+                <span class="measure-num">01</span>
+                <h3>Improved lights outside the city</h3>
+                <p>Better lighting on rural and regional roads to improve night-time visibility.</p>
+              </article>
+              <article class="measure-card">
+                <span class="measure-num">02</span>
+                <h3>More difficult driving exams</h3>
+                <p>Stricter licensing standards to ensure drivers are prepared for real conditions.</p>
+              </article>
+              <article class="measure-card">
+                <span class="measure-num">03</span>
+                <h3>Cohesive turn signals</h3>
+                <p>Clearer signalling infrastructure to reduce confusion at intersections.</p>
+              </article>
+            </div>
             """;
         html += "</div>"; // card
 
@@ -180,9 +212,9 @@ public class PageIndex implements Handler {
                   <div class="acc-item">
                     <button class="acc-trigger" type="button">Can I compare different conditions?</button>
                     <div class="acc-body">
-                      <p>Yes. The Accident Conditions and Atmospheric Analysis pages provide
-                      filtering tools that let you compare accident statistics across different road
-                      surfaces, weather conditions, and lighting environments.</p>
+                      <p>Yes. The People &amp; Injuries and People Analysis pages provide
+                      filtering tools that let you compare accident statistics across different
+                      demographic groups, injury outcomes, and road user types.</p>
                     </div>
                   </div>
                 </div>
