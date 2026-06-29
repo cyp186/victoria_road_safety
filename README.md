@@ -123,10 +123,3 @@ Open **http://localhost:7001** in your browser.
 
 The application uses Victorian road accident records spanning multiple years, including person, vehicle, location, and condition data. The database is provided for educational use as part of the university studio project.
 
----
-
-## License & Acknowledgements
-
-Course starter framework and dataset provided by RMIT University (School of Computing Technologies).
-
-Original starter authors: Dr. Halil Ali, Dr. Timothy Wiley, Prof. Santha Sumanasekara.
